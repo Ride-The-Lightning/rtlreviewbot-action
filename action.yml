@@ -77,7 +77,7 @@ inputs:
   runtime_ref:
     description: 'Ref (tag/branch/SHA) of the private Ride-The-Lightning/rtlreviewbot runtime to check out and run. Defaults to the release this action repo was tagged in lockstep with. Override only for testing an unreleased runtime.'
     required: false
-    default: 'v0.16.0'
+    default: 'v0.16.1'
 
 runs:
   using: composite
