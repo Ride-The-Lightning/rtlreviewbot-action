@@ -21,7 +21,7 @@ For the full flow — the two-token model, the run sequence, and why the runtime
 In a consumer repo, point the shim's `uses:` at this repo:
 
 ```yaml
-- uses: Ride-The-Lightning/rtlreviewbot-action@v0.15.0
+- uses: Ride-The-Lightning/rtlreviewbot-action@v0.16.1
   with:
     event_name:      ${{ github.event_name }}
     event_action:    ${{ github.event.action }}
@@ -49,7 +49,7 @@ Same surface as the private action, plus `runtime_ref`:
 | `inline_min_severity` | no | `''` | Lowest severity posted as an inline comment (`blocker`/`major`/`minor`/`nit`; empty = `major`). Lower findings go into a collapsed body section; `nit` restores everything-inline. Runtime v0.14.0+. |
 | `effort` | no | `''` | Default effort level (`low`/`medium`/`high`/`xhigh`/`max`; empty = `medium`). Overridden per PR by `/rtl review <level>`; a plain `/rtl re-review` reuses the previous level. Runtime v0.14.0+. |
 | `validate_findings` | no | `''` | `true` adds a validation stage in multi mode: each `blocker`/`major` finding goes to two independent validators that try to disprove it; disproven ones are dropped, unsettled ones posted one level lower. Empty = off. Runtime v0.16.0+. |
-| `runtime_ref` | no | `v0.15.0` | Ref of the private runtime to run. Defaults to the release this action was tagged in lockstep with. Override only to test an unreleased runtime. |
+| `runtime_ref` | no | `v0.16.1` | Ref of the private runtime to run. Defaults to the release this action was tagged in lockstep with. Override only to test an unreleased runtime. |
 
 All other inputs (`event_name`, `repo`, `pr_number`, `actor`, `comment_*`, `installation_id`, `app_id`, `private_key`, `anthropic_api_key`, `claude_code_oauth_token`, `review_mode`, `exclude_paths`, `inline_min_severity`, `effort`, `validate_findings`) match the private action one-for-one.
 
